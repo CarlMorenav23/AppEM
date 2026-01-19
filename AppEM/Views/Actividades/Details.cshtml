@@ -1,0 +1,56 @@
+﻿@model AppEM.Models.Actividade
+
+@{
+    ViewData["Title"] = "Consulta";
+}
+
+<h1>Consulta de actividad</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaAsignada)
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaAsignada?.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaLimite)
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaLimite?.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class = "col-sm-10">
+            @{
+                var estadoTexto = Model.Estado switch
+                {
+                    0 => "Pendiente",
+                    1 => "En proceso",
+                    2 => "Finalizada",
+                    _ => "Desconocido"
+                };
+            }
+            @estadoTexto
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IdEmpleadoNavigation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IdEmpleadoNavigation.Nombre)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a class="btn btn-secondary" asp-action="Edit" asp-route-id="@Model?.IdActivity">Editar</a> |
+    <a class="btn btn-primary" asp-action="Index">Volver a la lista</a>
+</div>

@@ -1,0 +1,134 @@
+﻿@model IEnumerable<AppEM.Models.Empleado>
+@{
+    ViewData["Title"] = "Lista de empleados";
+}
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav id="navPrincipal" class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-md-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empleados
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEmpleados">Ver lista</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Actividades
+                            </a>
+                            <ul class="dropdown-menu">
+                                @* <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Actividades" asp-action="Index">Ver lista</a>
+                                </li> *@
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="RegistrarActividad">Nueva actividad</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Evaluación
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEvaluacion">Evaluaciones</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Horarios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Descansos">Tiempos de descanso</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="HorariosEmpleado">Horarios</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaReportes">Reporte</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <h2>Lista de empleados</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nombre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApPaterno)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ApMaterno)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(Model => Model.Estatus)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(Model => Model.IdPuestoNavigation)
+                </th>
+                <th>
+                    @Html.DisplayName("Acciones")
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in Model)
+            {
+                <tr id="rowShadow">
+                    <td>
+                        @emp.Nombre
+                    </td>
+                    <td>
+                        @emp.ApPaterno
+                    </td>
+                    <td>
+                        @emp.ApMaterno
+                    </td>
+                    <td>
+                        <span class="badge bg-danger">Inactivo</span>
+                    </td>
+                    <td>
+                        @emp.IdPuestoNavigation.Nombre
+                    </td>
+                    <td>
+                        <a asp-controller="DashboardGerente" asp-action="VerActividades" asp-route-idEmpleado="@emp.IdEmpleado" class="btn btn-primary">Actividades</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </body>
+</html>

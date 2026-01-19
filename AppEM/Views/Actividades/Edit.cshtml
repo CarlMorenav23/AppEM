@@ -1,0 +1,86 @@
+﻿@model AppEM.Models.Actividade
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<html>
+    <head>
+
+    </head>
+    <body>
+    <h1>Editar registro</h1>
+
+    <hr />
+    <div class="container mt-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <a asp-action="Index" class="btn btn-outline-secondary">← Regresar a la lista</a>
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <input type="hidden" asp-for="IdActivity" />
+                    <div class="mb-3">
+                        <label asp-for="IdEmpleado" class="control-label"></label>
+                        <select asp-for="IdEmpleado" class="form-control" asp-items="ViewBag.IdEmpleado"></select>
+                        <span asp-validation-for="IdEmpleado" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Descripcion" class="form-label">Actividad</label>
+                        <textarea asp-for="Descripcion" class="form-control" rows="2"></textarea>
+                        <span asp-validation-for="Descripcion" class="text-danger"></span>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FechaAsignada" class="control-label"></label>
+                            <input asp-for="FechaAsignada" class="form-control" type="date" />
+                            <span asp-validation-for="FechaAsignada" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="FechaLimite" class="control-label"></label>
+                            <input asp-for="FechaLimite" class="form-control" type="date" />
+                            <span asp-validation-for="FechaLimite" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Estado</label>
+                        <select class="form-select" name="Estado">
+                            @if (Model.Estado == 0)
+                            {
+                                <option value="0" selected>Pendiente</option>
+                                <option value="1">En Proceso</option>
+                                <option value="2">Finalizada</option>
+                                <option value="3">Cerrada</option>
+                            }
+                            else if (Model.Estado == 1)
+                            {
+                                <option value="0">Pendiente</option>
+                                <option value="1" selected>En Proceso</option>
+                                <option value="2">Finalizada</option>
+                                <option value="3">Cerrada</option>
+                            }
+                            else if (Model.Estado == 2)
+                            {
+                                <option value="0">Pendiente</option>
+                                <option value="1">En Proceso</option>
+                                <option value="2" selected>Finalizada</option>
+                                <option value="3">Cerrada</option>
+                            }
+                            else
+                            {
+                                <option value="0">Pendiente</option>
+                                <option value="1">En Proceso</option>
+                                <option value="2">Finalizada</option>
+                                <option value="3" selected>Cerrada</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="text-end">
+                        <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    </body>
+</html>
+

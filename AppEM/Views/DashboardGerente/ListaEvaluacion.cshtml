@@ -1,0 +1,119 @@
+﻿@model IEnumerable<AppEM.Models.Evaluacion>
+
+@{
+    ViewData["Title"] = "Evaluaciones";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+    <header>
+        <nav id="navPrincipal" class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-md-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empleados
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEmpleados">Ver lista</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Actividades
+                            </a>
+                            <ul class="dropdown-menu">
+                                @* <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Actividades" asp-action="Index">Ver lista</a>
+                                </li> *@
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="RegistrarActividad">Nueva actividad</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Evaluación
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEvaluacion">Evaluaciones</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Horarios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Descansos">Tiempos de descanso</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="HorariosEmpleado">Horarios</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaReportes">Reporte</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <h2>Lista de Evaluaciones</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Empleado</th>
+                    <th>Actividad</th>
+                    <th>Fecha</th>
+                    <th>Puntaje</th>
+                    <th>Comentarios</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var evaluacion in Model)
+                {
+                    <tr id="rowShadow">
+                        <td>@evaluacion.ActividadNavigation.IdEmpleadoNavigation.Nombre</td>
+                        <td>@evaluacion.ActividadNavigation?.Descripcion</td>
+                        <td>@evaluacion.FechaEvaluacion</td>
+                        <td>@evaluacion.Calificacion</td>
+                        <td>@evaluacion.Comentarios</td>
+                        <td>
+                            <form asp-action="GenerarReporte" method="post">
+                                <input type="hidden" name="idEvaluacion" value="@evaluacion.Clave" />
+                                <button type="submit" class="btn btn-success">Generar PDF</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    </body>
+</html>

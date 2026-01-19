@@ -1,0 +1,124 @@
+﻿@model IEnumerable<AppEM.Models.Actividade>
+
+@{
+    ViewData["Title"] = "Lista de actividades";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+    <header>
+        <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 justify-content-start">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav flex-grow-1 justify-content-center">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="ListaActividades">Actividades</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="VerHorario">Horario</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="Descanso">Descanso</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav flex-grow-1 justify-content-end">
+                        <li>
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+        <h2>Lista de actividades</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.IdActivity)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Descripcion)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Estado)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FechaAsignada)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(Model => Model.FechaLimite)
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var actividad in Model)
+                {
+                    <tr id="rowShadow">
+                        <td>
+                            @actividad.IdActivity
+                        </td>
+                        <td>
+                            @actividad.Descripcion
+                        </td>
+                        <td>
+                            @{
+                                string estadoText = actividad.Estado switch
+                                {
+                                    0 => "Pendiente",
+                                    1 => "En proceso",
+                                    2 => "Finalizada",
+                                    3 => "Cerrada",
+                                    _ => "Desconocido"
+                                };
+                            }
+                            @estadoText
+                        </td>
+                        <td>
+                            @actividad.FechaAsignada
+                        </td>
+                        <td>
+                            @actividad.FechaLimite
+                        </td>
+                        <td>
+                            @if (actividad.Estado == 0)
+                            {
+                                if (actividad.FechaLimite < DateOnly.FromDateTime(DateTime.Today))
+                                {
+                                    <span class="text-danger">Vencida</span>
+                                }
+                                else
+                                {
+                                    <form asp-action="RealizarActividad" method="get">
+                                        <input type="hidden" name="idActividad" value="@actividad.IdActivity" />
+                                        <input type="submit" class="btn btn-primary" />
+                                    </form>
+                                }
+                            }
+                            else if (actividad.Estado == 1)
+                            {
+                                <span class="text-warning">En progreso</span>
+                            }
+                            else if (actividad.Estado == 2)
+                            {
+                                <span class="text-success">Finalizado</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            </table>
+        </body>
+</html>

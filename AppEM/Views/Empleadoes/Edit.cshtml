@@ -1,0 +1,95 @@
+﻿@model AppEM.Models.Empleado
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<html>
+    <head>
+
+    </head>
+    <body>
+        <div class="container mt-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Corrección de datos</h4>
+                    <a asp-action="Index" class="btn btn-outline-secondary">← Regresar a la lista</a>
+                    <hr />
+                    <h5 class="card-subtitle mb-4">Datos personales</h5>
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="IdEmpleado" />
+                        <div class="mb-3">
+                            <label asp-for="Nombre" class="control-label"></label>
+                            <input asp-for="Nombre" class="form-control" />
+                            <span asp-validation-for="Nombre" class="text-danger"></span>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label asp-for="ApPaterno" class="control-label"></label>
+                                <input asp-for="ApPaterno" class="form-control" />
+                                <span asp-validation-for="ApPaterno" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="ApMaterno" class="control-label"></label>
+                                <input asp-for="ApMaterno" class="form-control" />
+                                <span asp-validation-for="ApMaterno" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label asp-for="Telefono" class="control-label"></label>
+                                <input asp-for="Telefono" class="form-control" />
+                                <span asp-validation-for="Telefono" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <hr />
+                        <h5 class="card-subtitle mb-4">Dirección</h5>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label asp-for="Calle" class="control-label"></label>
+                                <input asp-for="Calle" class="form-control" />
+                                <span asp-validation-for="Calle" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-3">
+                                <label asp-for="Cp" class="control-label"></label>
+                                <input asp-for="Cp" class="form-control" />
+                                <span asp-validation-for="Cp" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Ciudad" class="control-label"></label>
+                                <input asp-for="Ciudad" class="form-control" />
+                                <span asp-validation-for="Ciudad" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <hr />
+                        <h5 class="card-subtitle mb-4"> Datos de trabajo</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IdPuesto" class="control-label"></label>
+                                <select asp-for="IdPuesto" class="form-control" asp-items="ViewBag.IdPuesto"></select>
+                                <span asp-validation-for="IdPuesto" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IdGerente" class="control-label"></label>
+                                <select asp-for="IdGerente" class="form-control" asp-items="ViewBag.IdGerente"></select>
+                                <span asp-validation-for="IdGerente" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="text-end">
+                                <input type="submit" value="Guardar carmbio" class="btn btn-primary" />
+                            </div>
+                        </div>
+                        
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

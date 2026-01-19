@@ -1,0 +1,132 @@
+﻿@model AppEM.Models.Actividade
+@{
+    ViewData["Title"] = "Registro de actividad";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+    <header>
+        <nav id="navPrincipal" class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-md-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empleados
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEmpleados">Ver lista</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Actividades
+                            </a>
+                            <ul class="dropdown-menu">
+                                @* <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Actividades" asp-action="Index">Ver lista</a>
+                                </li> *@
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="RegistrarActividad">Nueva actividad</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Evaluación
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEvaluacion">Evaluaciones</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Horarios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Descansos">Tiempos de descanso</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="HorariosEmpleado">Horarios</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaReportes">Reporte</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+        <div class="container mt-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Registrar actividad</h4>
+                    <form asp-action="RegistrarActividad" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Empleado</label>
+                            <select asp-for="IdEmpleado" asp-items="ViewBag.Empleados" class="form-select"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Descripcion" class="form-label">Descripción</label>
+                            <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaAsignada" class="form-label">Fecha asignada</label>
+                                <input asp-for="FechaAsignada" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaLimite" class="form-label">Fecha límite</label>
+                                <input type="date" class="form-control" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+@* <form asp-action="RegistrarActividad" method="post">
+    <div>
+        <label>Empleado</label>
+        <select asp-for="IdEmpleado" asp-items="ViewBag.Empleados"></select>
+    </div>
+    <div class="form-group">
+        <label for="comment">Descripción</label>
+        <input asp-for="Descripcion" class="form-control" rows="3">
+    </div>
+    <div>
+        <label>Fecha asignada</label>
+        <input asp-for="FechaAsignada" type="date" />
+    </div>
+    <div>
+        <label>Fecha limite</label>
+        <input asp-for="FechaLimite" type="date" />
+    </div>
+    <button type="submit">Registrar</button>
+</form> *@

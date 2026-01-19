@@ -1,0 +1,247 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background-color: #ededed;
+}
+
+.Login-page {
+    width: 360px;
+    padding: 15% 0 0;
+    margin: auto;
+}
+
+.cuadrologin {
+    position: relative;
+    z-index: 1;
+    background: white;
+    max-width: 360px;
+    margin: 0 auto 100px;
+    padding: 45px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
+}
+
+    .cuadrologin h2 {
+        margin: 0 0 15px;
+        padding: 0;
+        color: #062880;
+    }
+
+    .cuadrologin label {
+        font-family: "Roboto", sans-serif;
+        color: #062880;
+        font-size: 18px;
+        text-align: left;
+        margin-bottom: 5px;
+    }
+
+    .cuadrologin input {
+        font-family: "Roboto", sans-serif;
+        outline: 0;
+        background: #f2f2f2;
+        width: 100%;
+        border: 0;
+        border-radius: 5px;
+        margin: 0 0 15px;
+        padding: 15px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    .cuadrologin button {
+        font-family: "Roboto", sans-serif;
+        text-transform: uppercase;
+        outline: 0;
+        background: #258cfb;
+        width: 100%;
+        border: 0;
+        border-radius: 5in;
+        padding: 15px;
+        color: #fff;
+        font-size: 14px;
+        -webkit-transition: all 0.3 ease;
+        transition: all 0.3 ease;
+        cursor: pointer;
+    }
+        .cuadrologin button:hover, .cuadrologin button:active, .cuadrologin button:focus {
+            background: #062880;
+        }
+
+    .cuadrologin p {
+        margin: 15px 0 0;
+        color: #ff0000;
+        font-size: 12px;
+    }
+
+.bg-white-shadow {
+    background-color: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.2rem 0.5rem rgba(0,0,0,0.05);
+    padding: 1.5rem;
+}
+
+.alturaGrande {
+    min-height: 800px;
+}
+
+#rowShadow:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+#rowShadow:hover {
+    background-color: #e6e6e6;
+}
+
+.card-body { 
+    min-height: 400px;
+}
+
+.descanso-container {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.titulo{
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.cronometro-box {
+    font-size: 2.5rem;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.botones-box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+    .botones-box button {
+        width: 140px;
+    }
+
+.volver-btn {
+    margin-bottom: 20px;
+}
+
+@media screen and (max-width: 600px) {
+    .descanso-container {
+        padding: 15px;
+    }
+
+    .titulo {
+        font-size: 1.5rem;
+    }
+
+    .botones-box {
+        width: 100%;
+    }
+
+    .cronometro-box {
+        font-size: 2rem;
+    }
+}
+
+.card {
+    border-radius: 12px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+button.btn-success {
+    font-weight: bold;
+    padding: 10px 25px;
+    font-size: 1rem;
+}
+
+/*.contenido {
+    background-color: white;
+    height: 5cm;
+    display: flex;
+    flex-wrap:wrap;
+}
+
+.contenido div {
+    padding: 1rem;
+    border: 2px solid #000000;
+    margin: 1px;
+}*/
+
+    /*div.contenido div.con {
+    float:left;
+    padding-right: 30px;
+    border: 2px solid #000000;
+    }
+
+    div.contenido div.dept {
+        float: right;
+        border: 2px solid #000000;
+    }
+
+    div.contenido div.Fecha {
+        float: right;
+        padding-right: 10px;
+        border: 2px solid #000000;
+    }*/
+/*.contenido {
+    position: relative;
+    z-index: 1;
+    background: white;
+    max-width: 100%;
+    margin: 0 auto 100px;
+    padding: 30px;
+    text-align: center;
+    
+    margin: 0 auto 100px;
+    padding: 45px;
+}
+
+.contenido p{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 18px;
+}
+
+.contenido .nombre {
+    margin-right: 90%;
+}
+
+.contenido .app {
+    margin-right:300px;
+}*/
+
+

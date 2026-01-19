@@ -1,0 +1,44 @@
+﻿@model AppEM.Models.Actividade
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<html>
+    <head>
+
+    </head>
+    <body>
+        <div class="container mt-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">Registro de actividad</h4>
+                    <a class="btn btn-outline-secondary" asp-action="Index">← Regresar a lista</a>
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="IdEmpleado" class="control-label"></label>
+                            <select asp-for="IdEmpleado" class="form-control" asp-items="ViewBag.IdEmpleado"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Descripcion" class="form-label">Actividad</label>
+                            <textarea asp-for="Descripcion" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaAsignada" class="form-label">Fecha asignada</label>
+                                <input asp-for="FechaAsignada" type="date" class="form-control" />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FechaLimite" class="form-label">Fecha límite</label>
+                                <input type="date" class="form-control" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
+

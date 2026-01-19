@@ -1,0 +1,132 @@
+﻿@model IEnumerable<AppEM.Models.Horario>
+
+@{
+    ViewData["Title"] = "Horarios de empleado";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+    <header>
+        <nav id="navPrincipal" class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-md-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empleados
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEmpleados">Ver lista</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Actividades
+                            </a>
+                            <ul class="dropdown-menu">
+                                @* <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Actividades" asp-action="Index">Ver lista</a>
+                                </li> *@
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="RegistrarActividad">Nueva actividad</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Evaluación
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEvaluacion">Evaluaciones</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Horarios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Descansos">Tiempos de descanso</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="HorariosEmpleado">Horarios</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaReportes">Reporte</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+        <h2>Horarios de empleados</h2>
+        <a asp-action="AsignarHorario" class="btn btn-primary">Asignar horario</a>
+        <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdHorario)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdEmpleadoNavigation)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.HoraEntrada)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.HoraSalida)
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr id="rowShadow">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdHorario)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdEmpleadoNavigation.Nombre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.HoraEntrada)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.HoraSalida)
+                    </td>
+                    <td>
+                        <form asp-action="EditarHorario" method="get">
+                            <input type="hidden" name="id" value="@item.IdHorario" />
+                            <button type="submit" class="btn btn-info text-white">Editar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+
+        </table>
+    </body>
+</html>

@@ -1,0 +1,51 @@
+﻿@model AppEM.Models.Evaluacion
+
+@{
+    ViewData["Title"] = "Consulta";
+}
+
+<h1>Consulta</h1>
+
+<div>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaEvaluacion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.FechaEvaluacion)
+        </dd>
+        <dt class= "col-sm-2">
+            @Html.DisplayNameFor(model => model.ActividadNavigation.IdEmpleadoNavigation)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ActividadNavigation.IdEmpleadoNavigation.Nombre)
+        </dd>
+        <dt class= "col-sm-2">
+            @Html.DisplayNameFor(model => model.ActividadNavigation.IdEmpleadoNavigation.IdGerenteNavigation)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.ActividadNavigation.IdEmpleadoNavigation.IdGerenteNavigation.Nombre)
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Calificacion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Calificacion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Comentarios)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Comentarios)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.ActividadNavigation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.ActividadNavigation.Descripcion)
+        </dd>
+    </dl>
+</div>
+<div>
+    <a asp-action="Edit" asp-route-id="@Model?.Clave" class="btn btn-primary">Editar</a> |
+    <a asp-action="Index" class="btn btn-secondary">Regresar</a>
+</div>

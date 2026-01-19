@@ -1,0 +1,66 @@
+﻿@model List<AppEM.Models.Reporte>
+
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<header>
+    <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1 justify-content-start">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="DashboardAdmin" asp-action="index">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Gerentes" asp-action="index">Gerentes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Empleadoes" asp-action="index">Empleados</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav flex-grow-1 justify-content-end">
+                    <li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<h1>Reportes generales</h1>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Fecha de generación
+            </th>
+            <th>
+                Evaluación
+            </th>
+            <th>
+                Archivo
+            </th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr id="rowShadow">
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaGeneracion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EvaluacionNavigation.Clave)
+            </td>
+            <td>
+                <a class="btn btn-success" asp-action="DownloadReport" asp-route-id="@item.EvaluacionNavigation.Clave">Reporte PDF</a>
+            </td>
+            <td>
+                <a asp-action="Delete" asp-route-id="@item.Folio" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

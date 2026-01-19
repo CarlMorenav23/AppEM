@@ -1,0 +1,85 @@
+﻿@model IEnumerable<AppEM.Models.Actividade>
+
+@{
+    ViewData["Title"] = "Lista actividades";
+}
+
+<html>
+    <head>
+
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container-fluid">
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1 justify-content-start">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardAdmin" asp-action="index">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Gerentes" asp-action="index">Gerentes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Empleadoes" asp-action="index">Empleados</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav flex-grow-1 justify-content-end">
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    <h1>Lista de actividades</h1>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Nuevo regristro</a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdActivity)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Descripcion)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FechaAsignada)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdEmpleadoNavigation)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr id="rowShadow">
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdActivity)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+                    <td>
+                        @item?.FechaAsignada?.ToString("dd/MM/yyyy")
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdEmpleadoNavigation.Nombre)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.IdActivity" class="btn btn-light">Editar</a> |
+                        <a asp-action="Details" asp-route-id="@item.IdActivity" class="btn btn-info">Consultar</a> |
+                        <a asp-action="Delete" asp-route-id="@item.IdActivity" class="btn btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </body>
+</html>

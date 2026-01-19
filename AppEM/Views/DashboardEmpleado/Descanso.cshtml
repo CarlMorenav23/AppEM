@@ -1,0 +1,28 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    ViewData["Title"] = "Descanso";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+        <section class="descanso-container">
+            <a asp-area="" asp-controller="DashboardEmpleado" asp-action="Index" class="btn btn-primary volver-btn">Volver</a>
+            <h2 class="titulo">Tiempo de descanso</h2>
+            <div class="cronometro-box">
+                ⏱<span id="cronometro">00:00:00</span>
+            </div>
+
+            <div class="botones-box">
+                <button class="btn btn-success" onclick="startBreak()" id="btnStart">Tomar descanso</button>
+                <button class="btn btn-danger" onclick="stopBreak()" id="btnStop" disabled>Regresar</button>
+            </div>
+
+            <form method="post" asp-action="GuardarDescanso" id="formDescanso">
+                <input type="hidden" id="tiempoDescanso" name="tiempoDescanso" />
+            </form>
+        </section>
+
+    @section Scripts {
+        <script src="~/js/site.js"></script>
+    }

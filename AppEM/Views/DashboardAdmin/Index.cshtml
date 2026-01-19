@@ -1,0 +1,95 @@
+﻿@model AppEM.Models.Administrador
+@{
+    ViewData["Title"] = "Admin";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" />
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container-fluid">
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1 justify-content-start">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardAdmin" asp-action="index">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Gerentes" asp-action="index">Gerentes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Empleadoes" asp-action="index">Empleados</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav flex-grow-1 justify-content-end">
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <h3>Bienvenido</h3><h3>@Model.Nombre</h3>
+        <main class="container mt-4">
+            <div class="p-4 bg-white rounded shadow-sm alturaGrande">
+                <h4 class="mb-4">Acciones</h4>
+                <div class="row g-3 align-content-center">
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Actividades</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="Actividades" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Evaluaciones</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="Evaluacions" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Reportes</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="Reportes" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Horarios</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="Horarios" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Descansos</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="HorarioDescansoes" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 border rounded text-center">
+                                <h6 class="text-muted">Puestos de trabajo</h6>
+                                <a class="btn btn-primary" asp-area="" asp-controller="Puestoes" asp-action="Index">Ver</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

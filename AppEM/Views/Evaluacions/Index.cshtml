@@ -1,0 +1,68 @@
+﻿@model IEnumerable<AppEM.Models.Evaluacion>
+
+@{
+    ViewData["Title"] = "Evaluación";
+}
+<header>
+    <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1 justify-content-start">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="DashboardAdmin" asp-action="index">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Gerentes" asp-action="index">Gerentes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Empleadoes" asp-action="index">Empleados</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav flex-grow-1 justify-content-end">
+                    <li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+<h1>Registro de evaluaciones</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaEvaluacion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Calificacion)
+            </th>
+            <th>
+                Actividad
+            </th>
+            <th>
+                Acciones
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr id="rowShadow">
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaEvaluacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Calificacion)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ActividadNavigation.Descripcion)
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Clave" class="btn btn-warning">Detalles</a> |
+                <a asp-action="Delete" asp-route-id="@item.Clave" class="btn btn-danger">Eliminar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,120 @@
+﻿@model AppEM.Models.Gerente
+@{
+    ViewData["Title"] = "Gerente";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+        <header>
+        <nav id="navPrincipal" class="navbar navbar-expand-md navbar-light bg-white border-bottom shadow-sm mb-3">
+            <div class="container-fluid">
+                <div class="navbar-collapse collapse d-md-flex justify-content-between">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Index">Inicio</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Empleados
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEmpleados">Ver lista</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Actividades
+                            </a>
+                            <ul class="dropdown-menu">
+                                @* <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="Actividades" asp-action="Index">Ver lista</a>
+                                </li> *@
+                                <li>
+                                    <a class="dropdown-item" asp-area="" asp-controller="DashboardGerente" asp-action="RegistrarActividad">Nueva actividad</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Evaluación
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaEvaluacion">Evaluaciones</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Horarios
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="Descansos">Tiempos de descanso</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="HorariosEmpleado">Horarios</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="DashboardGerente" asp-action="ListaReportes">Reporte</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        </header>
+        <main class="container mt-4">
+            <div class="p-4 bg-white rounded shadow-sm alturaGrande">
+                <h4 class="mb-4">Información del gerente</h4>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 rounded text-center">
+                            <h6 class="text-muted">Nombre completo</h6>
+                        <div>@Model.Nombre</div>
+                        <div>@Model.ApPaterno</div>
+                        <div>@Model.ApMaterno</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 rounded text-center">
+                            <h6 class="text-muted">Departamento</h6>
+                            <div>@Model.Departamento</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-3 rounded text-center">
+                            <h6 class="text-muted">Fecha actual</h6>
+                            <div>@DateOnly.FromDateTime(DateTime.Now)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        @* <div class="contenido">
+            <div class="con">@Model.Nombre</div>
+            <div class="con">@Model.ApPaterno</div>
+            <div class="con">@Model.ApMaterno</div>
+            <div class="con">@Model.Departamento</div>
+        <div class="con">@DateOnly.FromDateTime(DateTime.Now)</div>
+        </div> *@
+    </body>
+</html>
+

@@ -1,0 +1,59 @@
+﻿@model AppEM.Models.Actividade
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>Delete</h1>
+
+<h3>¿Estas seguro de eliminar este registro?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Descripcion)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Descripcion)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaAsignada)
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaAsignada?.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.FechaLimite)
+        </dt>
+        <dd class = "col-sm-10">
+            @Model.FechaLimite?.ToString("dd/MM/yyyy")
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Estado)
+        </dt>
+        <dd class = "col-sm-10">
+            @{
+                var estadoTexto = Model.Estado switch
+                {
+                    0 => "Pendiente",
+                    1 => "En proceso",
+                    2 => "Finalizada",
+                    _ => "Desconocido"
+                };
+            }
+            @estadoTexto
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.IdEmpleadoNavigation)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.IdEmpleadoNavigation.Nombre)
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="IdActivity" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-primary">Regresar a la lista</a>
+    </form>
+</div>

@@ -1,0 +1,38 @@
+﻿@model AppEM.Models.Horario
+
+@{
+    ViewData["Title"] = "Editar";
+}
+
+<h1>Editar horarios</h1>
+<hr />
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+        <a asp-action="Index" class="btn btn-outline-secondary">← Regresar a la lista</a>
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input type="hidden" asp-for="IdHorario" />
+                   <div class="mb-3">
+                       <label asp-for="IdEmpleado" class="control-label"></label>
+                       <select asp-for="IdEmpleado" class="form-control" asp-items="ViewBag.IdEmpleado"></select>
+                       <span asp-validation-for="IdEmpleado" class="text-danger"></span>
+                    </div>
+                   <div class="mb-3">
+                      <label asp-for="HoraEntrada" class="control-label"></label>
+                      <input asp-for="HoraEntrada" class="form-control" type="time"/>
+                      <span asp-validation-for="HoraEntrada" class="text-danger"></span>
+                    </div>
+                   <div class="mb-3">
+                      <label asp-for="HoraSalida" class="control-label"></label>
+                      <input asp-for="HoraSalida" class="form-control" type="time"/>
+                      <span asp-validation-for="HoraSalida" class="text-danger"></span>
+                    </div>
+                   <div class="mb-3">
+                      <input type="submit" value="Guardar" class="btn btn-primary" />
+                    </div>
+            </form>
+        </div>
+    </div>
+</div>
+

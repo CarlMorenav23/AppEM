@@ -1,0 +1,56 @@
+﻿@model AppEM.Models.Gerente
+
+@{
+    ViewData["Title"] = "Registro";
+}
+
+<h1>Registro del gerente</h1>
+<hr />
+
+<div>
+    <a class="btn btn-outline-secondary" asp-action="Index">← Regresar</a>
+</div>
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title mb-4">Información</h4>
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="control-label"></label>
+                    <input asp-for="Nombre" class="form-control" />
+                    <span asp-validation-for="Nombre" class="text-danger"></span>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ApPaterno" class="control-label"></label>
+                        <input asp-for="ApPaterno" class="form-control" />
+                        <span asp-validation-for="ApPaterno" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ApMaterno" class="control-label"></label>
+                        <input asp-for="ApMaterno" class="form-control" />
+                        <span asp-validation-for="ApMaterno" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Departamento" class="control-label"></label>
+                        <input asp-for="Departamento" class="form-control" />
+                        <span asp-validation-for="Departamento" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="FechaContratacion" class="control-label"></label>
+                        <input asp-for="FechaContratacion" class="form-control" type="date" />
+                        <span asp-validation-for="FechaContratacion" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="text-end">
+                    <input type="submit" value="Registrar" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,89 @@
+﻿@model AppEM.Models.Empleado
+
+@{
+    ViewData["Title"] = "Empleado";
+}
+
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+        <link rel="stylesheet" href="~/AppEM.styles.css" asp-append-version="true" />
+    </head>
+    <body>
+        <header>
+            <nav class="navbar navbar-expand-md navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container-fluid">
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                        <ul class="navbar-nav flex-grow-1 justify-content-start">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="Index">Inicio</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav flex-grow-1 justify-content-center">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="ListaActividades">Actividades</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="VerHorario">Horario</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="DashboardEmpleado" asp-action="Descanso">Descanso</a>
+                            </li>
+                        </ul>
+                        <ul class="navbar-nav flex-grow-1 justify-content-end">
+                            <li>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Cuenta" asp-action="LogoutConfirm">Cerrar sesion</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <main class="container mt-4">
+            <div class="p-4 bg-white rounded shadow-sm alturaGrande">
+                <h4 class="mb-4">Empleado</h4>
+                <div class="row g-3">
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 rounded text-center">
+                                <h6 class="text-muted">Nombre completo</h6>
+                                <div>@Model.Nombre</div>
+                                <div>@Model.ApPaterno</div>
+                                <div>@Model.ApMaterno</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                        <div class="p-3 rounded text-center">
+                            <h6 class="text-muted">Puesto</h6>
+                            <div>@Model.IdPuestoNavigation.Nombre</div>
+                        </div>
+                            
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="text-muted">
+                            <div class="p-3 rounded text-center">
+                                <h6 class="text-muted">Fecha</h6>
+                                <div>@DateOnly.FromDateTime(DateTime.Now)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>
+
+@* <div class="contenedor">
+    <div>@Model.Nombre</div>
+    <div>@Model.ApPaterno</div>
+    <div>@Model.ApMaterno</div>
+    <div>@Model.IdPuestoNavigation.Nombre</div>
+    <div>@DateOnly.FromDateTime(DateTime.Now)</div>
+
+</div> *@
