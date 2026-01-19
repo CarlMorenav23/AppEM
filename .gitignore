@@ -5,10 +5,25 @@
 
 # User-specific files
 *.rsuser
+*.vs/
+bin/
+obj
 *.suo
 *.user
 *.userosscache
 *.sln.docstates
+
+# =========================
+# ASP.NET
+# =========================
+appsettings.Development.json
+appsettings.Production.json
+
+# ================================
+# OS
+# ================================
+.DS_Store
+Thumbs.db
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
